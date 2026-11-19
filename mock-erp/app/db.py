@@ -1,3 +1,5 @@
+"""PostgreSQL access for the mock ERP: reads only the `erp` schema."""
+
 import logging
 import os
 
@@ -20,16 +22,22 @@ def build_conninfo() -> str:
         host=_require("DB_HOST"),
         port=os.environ.get("DB_PORT", "5432"),
         dbname=_require("DB_NAME"),
-        user=_require("ERP_DB_USER"),
-        password=_require("ERP_DB_PASSWORD"),
+        user=_require("POSTGRES_USER"),
+        password=_require("POSTGRES_PASSWORD"),
         connect_timeout=5,
         application_name="mock-erp",
     )
 
 
 def open_pool() -> ConnectionPool:
+    """Open the pool and verify the ERP tables are readable.
+
+    Raises RuntimeError (causing the service to exit) if the database
+    is unreachable or the schema check fails.
+    """
     timeout = float(os.environ.get("DB_CONNECT_TIMEOUT", "30"))
     host = os.environ.get("DB_HOST", "?")
+
     pool = ConnectionPool(
         build_conninfo(),
         min_size=1,
@@ -38,6 +46,7 @@ def open_pool() -> ConnectionPool:
         open=False,
         name="erp",
     )
+
     try:
         pool.open(wait=True, timeout=timeout)
         with pool.connection(timeout=5) as conn:
@@ -49,6 +58,9 @@ def open_pool() -> ConnectionPool:
         ) from exc
     except Exception as exc:
         pool.close()
-        raise RuntimeError(f"Database check failed ({type(exc).__name__}: {exc}); refusing to start") from exc
+        raise RuntimeError(
+            f"Database check failed ({type(exc).__name__}: {exc}); refusing to start"
+        ) from exc
+
     log.info("Connected to PostgreSQL at %s; erp schema is readable", host)
     return pool
