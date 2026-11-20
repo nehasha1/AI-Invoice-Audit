@@ -90,3 +90,97 @@ For open source projects, say how it is licensed.
 
 ## Project status
 If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+
+
+
+
+``
+chmod +x test-scripts/*.sh
+``
+# Phase 0: Bedrock access for all four models
+``
+docker run --rm --env-file .env -v "$PWD/tools:/tools:ro" python:3.11-slim-bookworm sh -c "pip install -q litellm boto3 && python /tools/bedrock_smoke_test.py"
+``
+
+# Phase 1: infrastructure, ERP seed, audit schema, role isolation
+``./test-scripts/verify_phase1.sh``
+
+# Phase 2: mock-erp image, API contract, non-root, no secrets in layers
+``./test-scripts/verify_phase2.sh``
+
+--------------------
+
+git pull   # or re-sync, then:
+chmod +x test-scripts/*.sh
+docker compose down -v
+./test-scripts/verify.sh
+docker compose exec -T agent python -m app.discovery     # Phase 3
+docker compose cp agent:/tmp/discovery ./discovery_out
+
+
+wc -l -c test-scripts/verify.sh test-scripts/lib.sh     # verify.sh should be ~79 lines / ~6.2 KB
+head -3 test-scripts/verify.sh | cat -A            # lines must end with "$", not "^M$"
+bash -x test-scripts/verify.sh 2>&1 | head -30     # shows exactly what runs
+echo "exit code: ${PIPESTATUS[0]}"
+
+
+
+for f in discovery_out/*.txt; do echo "=== $f"; cat "$f"; echo; done
+
+## P2 Deployment and Verification
+
+### Start the complete stack
+
+```bash
+chmod +x test-scripts/*.sh
+docker compose up --build -d
+docker compose ps
+```
+
+The agent container uses UID/GID `10001:10001` in the Dockerfile. The Linux host directory `data/incoming` must permit writes by the container user:
+
+```bash
+sudo chown labuser:999 data/incoming
+sudo chmod 2775 data/incoming
+docker compose exec agent sh -c 'test -w /data/incoming && echo writable'
+```
+
+Adjust `labuser:999` if the host/container effective GID differs. Do not make the directory world-writable.
+
+### Upload limit
+
+The default upload limit is 20 MiB. Override it at Compose/runtime configuration with:
+
+```bash
+MAX_UPLOAD_BYTES=20971520 docker compose up -d --build agent
+```
+
+The agent rejects oversized files with HTTP `413` before publishing the final invoice filename.
+
+### Persistence
+
+Named PostgreSQL and Qdrant volumes are retained when containers are recreated:
+
+```bash
+docker compose down
+docker compose up -d
+docker compose ps
+```
+
+A destructive reset also deletes audit and RAG data:
+
+```bash
+docker compose down -v
+docker compose up --build -d
+```
+
+Redis is disposable and is not required to persist.
+
+### Docker image and secrets
+
+```bash
+docker image inspect invoice-agent:1.0 --format '{{.Size}}'
+docker history invoice-agent:1.0 --no-trunc
+```
+
+The `AWS_*`, database passwords, and other credentials must remain in `.env` supplied at runtime. `.env` is excluded by `.gitignore` and the agent `.dockerignore`.
