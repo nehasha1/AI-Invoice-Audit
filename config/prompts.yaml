@@ -1,0 +1,77 @@
+# Prompt templates. `persona` picks the system text from personas.yaml; `user` is the template.
+# Placeholders in {braces} are filled in by the agent code.
+
+translate:
+  persona: translator
+  user: |
+    Below is the text of an invoice. It may be in English, Spanish, German or another language, and it may come
+    from OCR and contain recognition errors.
+
+    1. Detect the language of the text.
+    2. Translate it into English. If it is already English, return it unchanged.
+
+    Rules:
+    - Keep every number, amount, date, invoice/PO number, item code (e.g. SKU-201) and currency symbol exactly as written.
+    - Keep the line structure: one source line becomes one output line; keep table columns separated the same way.
+    - Translate only words and labels. Add no commentary.
+
+    Return ONLY a JSON object, with no markdown fences, in exactly this form:
+    {"language": "<ISO 639-1 code, e.g. en, es, de>", "translated_text": "<the full English text>", "confidence": <number between 0 and 1>}
+    "confidence" is how confident you are that the language is right and the translation is complete and faithful.
+
+    INVOICE TEXT:
+    {text}
+
+parse:
+  persona: parser
+  user: |
+    Extract the data from the English invoice text below. Return ONLY a JSON object, with no markdown fences,
+    in exactly this form (use null for anything that is not on the invoice):
+
+    {
+      "invoice_number": "string or null",
+      "invoice_date": "YYYY-MM-DD or null",
+      "vendor_name": "the company that issued the invoice, or null",
+      "po_number": "purchase order number such as PO-1001, or null",
+      "currency": "3-letter ISO code (USD, EUR, INR, GBP...) or null",
+      "subtotal": "number or null",
+      "tax_rate_percent": "number or null, e.g. 10 for 'Tax (10%)'",
+      "tax_amount": "number or null",
+      "total_amount": "the final amount due, number or null",
+      "line_items": [
+        {"item_code": "string or null", "description": "string or null", "quantity": "number or null",
+         "unit_price": "number or null", "line_total": "number or null"}
+      ]
+    }
+
+    Rules:
+    - Dates are written day first when they use dots or slashes (02.05.2025 is 2 May 2025). Output YYYY-MM-DD.
+    - Numbers are plain decimals without thousands separators or currency symbols (1234.50).
+    - Currency: use the ISO code. Symbols map as: {currency_symbols}. If neither a symbol nor a code appears, use null.
+    - item_code is the product/SKU code (for example SKU-201). If the line has no code, use null; do not copy the description into it.
+    - If a table column is headed "Item" or "Description", its cell value belongs in description, not item_code, unless a separate code/SKU column is present.
+    - Copy values as printed; do not recalculate anything. One entry in line_items per invoiced line.
+    - If the invoice has no table and describes a single item in text (description, quantity, unit price), return it as one line item.
+
+    INVOICE TEXT:
+    {text}
+
+report:
+  persona: reporter
+  user: |
+    Write 2 or 3 plain sentences for an auditor explaining this invoice check and why the recommendation
+    (approve, review or reject) was given. Mention the most important discrepancies by name. No bullet points.
+
+    AUDIT FACTS (JSON):
+    {report}
+
+rag_answer:
+  persona: rag
+  user: |
+    Answer the question using only the context below. Mention the invoice number(s) your answer comes from.
+    Keep it short and clear for a non-technical reader.
+
+    CONTEXT:
+    {context}
+
+    QUESTION: {question}
