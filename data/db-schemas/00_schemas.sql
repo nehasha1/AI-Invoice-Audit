@@ -1,0 +1,3 @@
+CREATE SCHEMA langgraph;
+CREATE SCHEMA erp;
+CREATE SCHEMA audit;
