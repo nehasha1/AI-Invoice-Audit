@@ -1,0 +1,9 @@
+ .env
+.env.*
+__pycache__/
+*.pyc
+.git/
+.gitignore
+.venv/
+venv/
+*.md

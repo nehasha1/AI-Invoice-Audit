@@ -1,0 +1,252 @@
+(venv) labuser@ubuntu:~/Desktop/sep26-sp1-l1-agentic-ai-a-g40/data/test-scripts$ bash verify_phase6.sh
+ERROR: .env not found in /home/labuser/Desktop/sep26-sp1-l1-agentic-ai-a-g40/data
+(venv) labuser@ubuntu:~/Desktop/sep26-sp1-l1-agentic-ai-a-g40/data/test-scripts$ bash verify_phase6.sh
+PASS  found data/ERP_mockdata/vendors.json
+PASS  found data/ERP_mockdata/sku_master.json
+PASS  found data/ERP_mockdata/PO Records.json
+PASS  found config/rules.yaml
+PASS  data/incoming has 7 invoice files
+[+] Building 0.9s (24/24) FINISHED                                                                                                   
+ => [internal] load local bake definitions                                                                                      0.0s
+ => => reading from stdin 1.08kB                                                                                                0.0s
+ => [mock-erp internal] load build definition from Dockerfile                                                                   0.0s
+ => => transferring dockerfile: 460B                                                                                            0.0s
+ => [agent internal] load build definition from Dockerfile                                                                      0.0s
+ => => transferring dockerfile: 1.06kB                                                                                          0.0s
+ => [agent internal] load metadata for docker.io/library/python:3.11-slim-bookworm                                              0.0s
+ => [agent internal] load .dockerignore                                                                                         0.0s
+ => => transferring context: 127B                                                                                               0.0s
+ => [mock-erp internal] load .dockerignore                                                                                      0.0s
+ => => transferring context: 128B                                                                                               0.0s
+ => [mock-erp 1/6] FROM docker.io/library/python:3.11-slim-bookworm@sha256:a83ba18aef0f865b1a4a611c2cf460fe446f2795673bbb9fe43  0.0s
+ => => resolve docker.io/library/python:3.11-slim-bookworm@sha256:a83ba18aef0f865b1a4a611c2cf460fe446f2795673bbb9fe43be570439e  0.0s
+ => [agent internal] load build context                                                                                         0.0s
+ => => transferring context: 527B                                                                                               0.0s
+ => [mock-erp internal] load build context                                                                                      0.0s
+ => => transferring context: 6.32kB                                                                                             0.0s
+ => CACHED [mock-erp 2/6] RUN useradd --system --user-group --uid 10001 --no-create-home app                                    0.0s
+ => CACHED [mock-erp 3/6] WORKDIR /srv                                                                                          0.0s
+ => CACHED [mock-erp 4/6] COPY requirements.txt .                                                                               0.0s
+ => CACHED [mock-erp 5/6] RUN pip install -r requirements.txt                                                                   0.0s
+ => CACHED [agent 2/7] RUN apt-get update    && apt-get install -y --no-install-recommends         tesseract-ocr tesseract-ocr  0.0s
+ => CACHED [agent 3/7] RUN useradd --system --user-group --uid 10001 --no-create-home app    && mkdir -p /data/incoming         0.0s
+ => CACHED [agent 4/7] WORKDIR /srv                                                                                             0.0s
+ => CACHED [agent 5/7] COPY requirements.txt .                                                                                  0.0s
+ => CACHED [agent 6/7] RUN pip install -r requirements.txt                                                                      0.0s
+ => CACHED [agent 7/7] COPY --chown=app:app app/ ./app/                                                                         0.0s
+ => [mock-erp 6/6] COPY --chown=app:app app/ ./app/                                                                             0.1s
+ => [agent] exporting to image                                                                                                  0.2s
+ => => exporting layers                                                                                                         0.0s
+ => => exporting manifest sha256:87c698bce470da3c38f153b4af075772904368152fbb394434ad75aa34c5ee5a                               0.0s
+ => => exporting config sha256:e2da71ec948c6966c9ca2cfbcb391a8b7a9c2f8125e93c7d8455b03675fc5d2d                                 0.0s
+ => => exporting attestation manifest sha256:fdf9b745259b64852a9272ccff57a5a1610cba4f49769607c4089dbd7c42e94f                   0.0s
+ => => exporting manifest list sha256:195813c8a33389cf41d42e577e071e82a5c63db95bdd9f348e08e8d1f15e3724                          0.0s
+ => => naming to docker.io/library/invoice-agent:1.0                                                                            0.0s
+ => => unpacking to docker.io/library/invoice-agent:1.0                                                                         0.0s
+ => [mock-erp] exporting to image                                                                                               0.3s
+ => => exporting layers                                                                                                         0.1s
+ => => exporting manifest sha256:2662eba1fee4110b6c7c2cdecaca04f297c22e5c4a155d1ec7c1bb120778bb21                               0.0s
+ => => exporting config sha256:7fe948a73adeb51e80b07ffa166e3eb502ffeb1942a0ca953d51f28191d47762                                 0.0s
+ => => exporting attestation manifest sha256:9d8ef56947fef8211cd9431c390e9f675f27aad88ef8e3d655154d7c9b38615b                   0.0s
+ => => exporting manifest list sha256:b2aa219559c6a5f2d2b3674341266e0083d7fc5f42e626f1a4421323ba3c77cc                          0.0s
+ => => naming to docker.io/library/invoice-mock-erp:1.0                                                                         0.0s
+ => => unpacking to docker.io/library/invoice-mock-erp:1.0                                                                      0.0s
+ => [agent] resolving provenance for metadata file                                                                              0.0s
+ => [mock-erp] resolving provenance for metadata file                                                                           0.0s
+[+] up 7/7
+ ✔ Image invoice-mock-erp:1.0              Built                                                                                 1.1s
+ ✔ Image invoice-agent:1.0                 Built                                                                                 1.1s
+ ✔ Container ai-invoice-auditor-redis-1    Healthy                                                                               9.7s
+ ✔ Container ai-invoice-auditor-postgres-1 Healthy                                                                               9.7s
+ ✔ Container ai-invoice-auditor-mock-erp-1 Healthy                                                                               9.7s
+ ✔ Container ai-invoice-auditor-qdrant-1   Healthy                                                                               9.7s
+ ✔ Container ai-invoice-auditor-agent-1    Healthy                                                                              19.4s
+== 1. Reprocess everything with the current code
+ Container ai-invoice-auditor-agent-1 Restarting 
+ Container ai-invoice-auditor-agent-1 Started 
+PASS  all 7 invoices finished
+INFO  failed rows:
+== 2. Parsed fields
+Actual_invoice.pdf        C24TAA0XXX3406  2024-12-03  BLUE LOGISTIC VIETNAM             VND  330526.00  134462512.00  4
+INV_DE_004.pdf            RE-2025-004     2025-05-02  HafenLogistik GmbH       PO-1004  EUR  160.00     1760.00       2
+INV_EN_001.pdf            INV-1001        2025-03-14  Global Logistics Ltd     PO-1001  USD  147.00     1617.00       3
+INV_EN_002.pdf            INV-1002        2025-04-20  BlueOcean Transport Co.  PO-1002  USD  25.00      275.00        1
+INV_EN_005_scan.png       INV-1005        2025-05-25  SwiftMove Couriers       PO-1005       23.25      255.75        2
+INV_EN_006_malformed.pdf  null            2025-06-01  OceanFreight Pvt Ltd     PO-1006  NUL  4000.00    44000.00      1
+INV_ES_003.pdf            FAC-2025-003    2025-04-10  Transporte Ibérico S.A.  PO-1003  EUR  34.00      374.00        2
+== 3. Typed values (money is exact NUMERIC, dates are DATE)
+PASS  INV_EN_001 invoice_number
+PASS  INV_EN_001 invoice_date
+PASS  INV_EN_001 vendor_name
+PASS  INV_EN_001 po_number
+PASS  INV_EN_001 currency
+PASS  INV_EN_001 tax_amount
+PASS  INV_EN_001 total_amount
+PASS  INV_EN_001 line items
+PASS  INV_ES_003 invoice_number
+PASS  INV_ES_003 invoice_date
+PASS  INV_ES_003 vendor_name
+PASS  INV_ES_003 po_number
+PASS  INV_ES_003 currency
+PASS  INV_ES_003 tax_amount
+PASS  INV_ES_003 total_amount
+PASS  INV_ES_003 line items
+PASS  INV_DE_004 invoice_number
+PASS  INV_DE_004 invoice_date
+PASS  INV_DE_004 vendor_name
+PASS  INV_DE_004 po_number
+PASS  INV_DE_004 currency
+PASS  INV_DE_004 tax_amount
+PASS  INV_DE_004 total_amount
+PASS  INV_DE_004 line items
+PASS  INV_EN_002 invoice_number
+PASS  INV_EN_002 invoice_date
+PASS  INV_EN_002 vendor_name
+PASS  INV_EN_002 po_number
+PASS  INV_EN_002 currency
+PASS  INV_EN_002 tax_amount
+PASS  INV_EN_002 total_amount
+PASS  INV_EN_002 line items
+PASS  INV_EN_005 total_amount
+PASS  INV_EN_005 line items
+PASS  INV_EN_006 po_number
+PASS  INV_EN_006 total_amount
+== 4. Discrepancies (one row per mismatched field)
+PASS  INV_EN_001
+PASS  INV_EN_002
+PASS  INV_ES_003
+PASS  INV_DE_004
+FAIL  INV_EN_005
+        expected: [currency:-,item_code:1,item_code:2]  actual: [currency:-,description:1,description:2,item_code:1,item_code:2]
+FAIL  INV_EN_006
+        expected: [currency:-,invoice_number:-]  actual: [currency:-,currency:-]
+PASS  Actual_invoice: po_number flagged
+== 5. Deviation and both values are recorded
+PASS  INV_EN_001 unit_price: invoice | ERP | deviation | severity
+INFO  all discrepancies:
+Actual_invoice.pdf | currency line - | invoice=VND erp=USD, EUR, INR, GBP dev= critical
+Actual_invoice.pdf | item_code line 1 | invoice= erp= dev= warning
+Actual_invoice.pdf | line_total line 1 | invoice=127495000.00 erp=5000.0000000 dev=9999.9999 warning
+Actual_invoice.pdf | line_total line 3 | invoice=356986.00 erp=14.0000000 dev=9999.9999 warning
+Actual_invoice.pdf | po_number line - | invoice= erp= dev= warning
+Actual_invoice.pdf | tax_amount line - | invoice=330526.00 erp=7055342.46 dev=-95.3152 warning
+INV_EN_001.pdf | unit_price line 2 | invoice=3.5000 erp=3.0000 dev=16.6667 warning
+INV_EN_002.pdf | item_code line 1 | invoice= erp= dev= warning
+INV_EN_005_scan.png | currency line - | invoice= erp= dev= warning
+INV_EN_005_scan.png | description line 1 | invoice= erp= dev= warning
+INV_EN_005_scan.png | description line 2 | invoice= erp= dev= warning
+INV_EN_005_scan.png | item_code line 1 | invoice=Fuel Surcharge erp= dev= warning
+INV_EN_005_scan.png | item_code line 2 | invoice=Express Boxes erp= dev= warning
+INV_EN_006_malformed.pdf | currency line - | invoice=NUL erp=INR dev= critical
+INV_EN_006_malformed.pdf | currency line - | invoice=NUL erp=USD, EUR, INR, GBP dev= critical
+== 6. The ERP is reached through its HTTP API
+PASS  vendor id resolved via ERP for INV_EN_001
+PASS  mock-erp served GET /po/PO-1001
+
+Result: 50 passed, 2 failed
+(venv) labuser@ubuntu:~/Desktop/sep26-sp1-l1-agentic-ai-a-g40/data/test-scripts$ bash verify_phase7.sh
+PASS  found data/ERP_mockdata/vendors.json
+PASS  found data/ERP_mockdata/sku_master.json
+PASS  found data/ERP_mockdata/PO Records.json
+PASS  found config/rules.yaml
+PASS  data/incoming has 7 invoice files
+[+] Building 0.7s (24/24) FINISHED                                                                                                   
+ => [internal] load local bake definitions                                                                                      0.0s
+ => => reading from stdin 1.08kB                                                                                                0.0s
+ => [agent internal] load build definition from Dockerfile                                                                      0.0s
+ => => transferring dockerfile: 1.06kB                                                                                          0.0s
+ => [mock-erp internal] load build definition from Dockerfile                                                                   0.0s
+ => => transferring dockerfile: 460B                                                                                            0.0s
+ => [agent internal] load metadata for docker.io/library/python:3.11-slim-bookworm                                              0.0s
+ => [mock-erp internal] load .dockerignore                                                                                      0.0s
+ => => transferring context: 128B                                                                                               0.0s
+ => [agent internal] load .dockerignore                                                                                         0.0s
+ => => transferring context: 127B                                                                                               0.0s
+ => [agent 1/6] FROM docker.io/library/python:3.11-slim-bookworm@sha256:a83ba18aef0f865b1a4a611c2cf460fe446f2795673bbb9fe43be5  0.0s
+ => => resolve docker.io/library/python:3.11-slim-bookworm@sha256:a83ba18aef0f865b1a4a611c2cf460fe446f2795673bbb9fe43be570439e  0.0s
+ => [mock-erp internal] load build context                                                                                      0.0s
+ => => transferring context: 185B                                                                                               0.0s
+ => [agent internal] load build context                                                                                         0.0s
+ => => transferring context: 527B                                                                                               0.0s
+ => CACHED [mock-erp 2/6] RUN useradd --system --user-group --uid 10001 --no-create-home app                                    0.0s
+ => CACHED [mock-erp 3/6] WORKDIR /srv                                                                                          0.0s
+ => CACHED [mock-erp 4/6] COPY requirements.txt .                                                                               0.0s
+ => CACHED [mock-erp 5/6] RUN pip install -r requirements.txt                                                                   0.0s
+ => CACHED [mock-erp 6/6] COPY --chown=app:app app/ ./app/                                                                      0.0s
+ => CACHED [agent 2/7] RUN apt-get update    && apt-get install -y --no-install-recommends         tesseract-ocr tesseract-ocr  0.0s
+ => CACHED [agent 3/7] RUN useradd --system --user-group --uid 10001 --no-create-home app    && mkdir -p /data/incoming         0.0s
+ => CACHED [agent 4/7] WORKDIR /srv                                                                                             0.0s
+ => CACHED [agent 5/7] COPY requirements.txt .                                                                                  0.0s
+ => CACHED [agent 6/7] RUN pip install -r requirements.txt                                                                      0.0s
+ => CACHED [agent 7/7] COPY --chown=app:app app/ ./app/                                                                         0.0s
+ => [agent] exporting to image                                                                                                  0.2s
+ => => exporting layers                                                                                                         0.0s
+ => => exporting manifest sha256:87c698bce470da3c38f153b4af075772904368152fbb394434ad75aa34c5ee5a                               0.0s
+ => => exporting config sha256:e2da71ec948c6966c9ca2cfbcb391a8b7a9c2f8125e93c7d8455b03675fc5d2d                                 0.0s
+ => => exporting attestation manifest sha256:9ffcbf70fbbc1f365f91ff06b6b1680001fc069ca58a32c9211851b0d243026e                   0.0s
+ => => exporting manifest list sha256:189fefb249a9d07dae4ccd354f2995f6e8362bfce06688c3c0b5183616665f0d                          0.0s
+ => => naming to docker.io/library/invoice-agent:1.0                                                                            0.0s
+ => => unpacking to docker.io/library/invoice-agent:1.0                                                                         0.0s
+ => [mock-erp] exporting to image                                                                                               0.2s
+ => => exporting layers                                                                                                         0.0s
+ => => exporting manifest sha256:2662eba1fee4110b6c7c2cdecaca04f297c22e5c4a155d1ec7c1bb120778bb21                               0.0s
+ => => exporting config sha256:7fe948a73adeb51e80b07ffa166e3eb502ffeb1942a0ca953d51f28191d47762                                 0.0s
+ => => exporting attestation manifest sha256:2fc52c508d0a30ece9a45a498d695d362ee0fff46d119efcee473a40c0288671                   0.0s
+ => => exporting manifest list sha256:9a8f197b3da466570ebe8280bba3301939c37c7ea202d6381d290c4653da21e5                          0.0s
+ => => naming to docker.io/library/invoice-mock-erp:1.0                                                                         0.0s
+ => => unpacking to docker.io/library/invoice-mock-erp:1.0                                                                      0.0s
+ => [mock-erp] resolving provenance for metadata file                                                                           0.0s
+ => [agent] resolving provenance for metadata file                                                                              0.0s
+[+] up 7/7
+ ✔ Image invoice-mock-erp:1.0              Built                                                                                 0.8s
+ ✔ Image invoice-agent:1.0                 Built                                                                                 0.8s
+ ✔ Container ai-invoice-auditor-redis-1    Healthy                                                                               9.7s
+ ✔ Container ai-invoice-auditor-postgres-1 Healthy                                                                               9.7s
+ ✔ Container ai-invoice-auditor-mock-erp-1 Healthy                                                                               9.7s
+ ✔ Container ai-invoice-auditor-qdrant-1   Healthy                                                                               9.7s
+ ✔ Container ai-invoice-auditor-agent-1    Healthy                                                                              20.1s
+== 1. Reprocess everything
+ Container ai-invoice-auditor-agent-1 Restarting 
+ Container ai-invoice-auditor-agent-1 Started 
+PASS  all 7 invoices finished
+INFO  failed rows:
+== 2. Recommendations
+Actual_invoice.pdf        failed   reject   0.950  6
+INV_DE_004.pdf            passed   approve  0.990  0
+INV_EN_001.pdf            partial  review   1.000  1
+INV_EN_002.pdf            partial  review   1.000  1
+INV_EN_005_scan.png       partial  review   1.000  5
+INV_EN_006_malformed.pdf  failed   reject   1.000  2
+INV_ES_003.pdf            passed   approve  0.980  0
+PASS  INV_ES_003 (clean)
+PASS  INV_DE_004 (clean)
+PASS  INV_EN_001 (price mismatch)
+PASS  INV_EN_002 (no item code)
+PASS  INV_EN_005 (scan, missing)
+FAIL  INV_EN_006 (missing fields)
+        expected: [review]  actual: [reject]
+INFO  Actual_invoice recommendation (VND is not an accepted currency, so reject is expected): reject
+== 3. Reports are stored in PostgreSQL
+PASS  completed invoices without a JSON or HTML report
+FAIL  report has recommendation and summary
+        expected: [approve|t]  actual: [approve|true]
+PASS  report lists the discrepancy summary
+PASS  HTML report contains a table
+INFO  summary of INV_EN_001: The invoice INV-1001 from Global Logistics Ltd has been flagged for review due to a price discrepancy on the Industrial Gloves. The unit price listed on the invoice is $3.50, but the ERP system records it as $3.00, which is a 16.67% difference. This discrepancy is marked as a warning, and no critical issues were found. Further investigation is needed to ensure the correct price was charged.
+== 4. Correction + re-validation (INV_EN_006 is missing its invoice number and currency)
+PASS  POST /revalidate returns 200
+INFO  reply: {"recommendation":"approve","validation_status":"passed","discrepancies":0}
+PASS  recommendation is now approve
+PASS  no discrepancies left
+FAIL  original invoice_number is untouched (still NULL)
+        expected: []  actual: [null]
+FAIL  corrections are rows in human_feedback (original, corrected, revalidated)
+        expected: [invoice_number||INV-1006|t,currency||INR|t]  actual: [invoice_number|null|INV-1006|true,currency|NUL|INR|true]
+PASS  the new report reflects the correction
+== 5. Bad input is rejected
+PASS  unknown field -> 400
+PASS  invalid date -> 400
+PASS  unknown invoice -> 404
+PASS  rejected input wrote nothing to human_feedback
+
+Result: 22 passed, 4 failed

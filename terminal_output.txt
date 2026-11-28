@@ -1,0 +1,33 @@
+streamlit-ui-1  | 
+streamlit-ui-1  |   You can now view your Streamlit app in your browser.
+streamlit-ui-1  | 
+streamlit-ui-1  |   URL: http://0.0.0.0:8501
+streamlit-ui-1  | 
+mock-erp-1      | INFO:     127.0.0.1:41592 - "GET /health HTTP/1.1" 200 OK
+mock-erp-1      | INFO:     172.18.0.6:50086 - "GET /health HTTP/1.1" 200 OK
+agent-1         | INFO:     127.0.0.1:41606 - "GET /health HTTP/1.1" 200 OK
+mock-erp-1      | INFO:     127.0.0.1:60892 - "GET /health HTTP/1.1" 200 OK
+mock-erp-1      | INFO:     172.18.0.6:39676 - "GET /health HTTP/1.1" 200 OK
+agent-1         | INFO:     127.0.0.1:60902 - "GET /health HTTP/1.1" 200 OK
+streamlit-ui-1  | 2026-11-23 04:29:11.102 "sans-serif" is an invalid value for theme.font. Allowed values include ['sans serif', 'serif', 'monospace']. Setting theme.font to "sans serif".
+mock-erp-1      | INFO:     172.18.0.6:50336 - "GET /health HTTP/1.1" 200 OK
+agent-1         | INFO:     172.18.0.7:37786 - "GET /health HTTP/1.1" 200 OK
+streamlit-ui-1  | 2026-11-23 04:29:13.781 "sans-serif" is an invalid value for theme.font. Allowed values include ['sans serif', 'serif', 'monospace']. Setting theme.font to "sans serif".
+mock-erp-1      | INFO:     172.18.0.6:50352 - "GET /health HTTP/1.1" 200 OK
+agent-1         | INFO:     172.18.0.7:37798 - "GET /health HTTP/1.1" 200 OK
+streamlit-ui-1  | 2026-11-23 04:29:14.005 Uncaught app execution
+streamlit-ui-1  | Traceback (most recent call last):
+streamlit-ui-1  |   File "/usr/local/lib/python3.11/site-packages/streamlit/runtime/scriptrunner/exec_code.py", line 88, in exec_func_with_error_handling
+streamlit-ui-1  |     result = func()
+streamlit-ui-1  |              ^^^^^^
+streamlit-ui-1  |   File "/usr/local/lib/python3.11/site-packages/streamlit/runtime/scriptrunner/script_runner.py", line 579, in code_to_exec
+streamlit-ui-1  |     exec(code, module.__dict__)
+streamlit-ui-1  |   File "/srv/app.py", line 691, in <module>
+streamlit-ui-1  |     show_upload()
+streamlit-ui-1  |   File "/srv/app.py", line 614, in show_upload
+streamlit-ui-1  |     uploaded = st.file_uploader(
+streamlit-ui-1  |                ^^^^^^^^^^^^^^^^^
+streamlit-ui-1  |   File "/usr/local/lib/python3.11/site-packages/streamlit/runtime/metrics_util.py", line 409, in wrapped_func
+streamlit-ui-1  |     result = non_optional_func(*args, **kwargs)
+streamlit-ui-1  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+streamlit-ui-1  | TypeError: FileUploaderMixin.file_uploader() got an unexpected keyword argument 'max_upload_size'
